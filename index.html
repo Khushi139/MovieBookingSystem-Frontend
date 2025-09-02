@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Booking System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-auth-compat.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Movie Booking System</h1>
+    </header>
+
+    <div class="logout">
+        <div id="userDisplay"></div>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <div class="container"> 
+
+        <div class="form-group">
+            <label for="movieName">Enter Movie Name:</label>
+            <input type="text" id="movieName" placeholder="Enter movie Name..." /><br><br>
+
+            <button onclick="fetchMovieDetails()">Get Movie Details</button><br><br>
+
+            <div id="movieDetails" class="hidden">
+                <h2>Movie Details</h2>
+                <p><strong>Title:</strong> <span id="movieTitle"></span></p>
+                <img id="moviePoster" src="" alt="Movie Poster" class="hidden" width="300" />
+                <p><strong>Overview:</strong> <span id="movieOverview"></span></p>
+
+            </div>
+
+            <label for="cityName">Enter City:</label>
+            <input type="text" id="city" placeholder="Enter city name..."><br><br>
+
+            <label for="theaterSelect">Select Theater:</label>
+            <select id = "theaterSelect" required></select><br><br>
+
+            <label for="date">Select Date:</label>
+            <input type="date" id ="selectedDate" min="" max="" required><br><br>
+
+            <label for="timeSlot">Select Time Slot:</label>
+            <select id="timeSlot" onchange="checkShowAvailability()" required>
+            <option value="">--Select--</option>
+            <option value="12:00 PM">12:00 PM</option>
+            <option value="4:00 PM">4:00 PM</option>
+            <option value="9:00 PM">9:00 PM</option>
+            </select><br><br>
+
+            <p id="timeSlotLabel" style="font-weight: bold;"></p>
+        </div>
+
+        <div id="ShowMessage"></div>
+
+        <div>
+
+            <label for="userName">Enter Your Name:</label>
+            <input type="text" id="userName" placeholder="Enter your name..." />
+
+            <button id="proceedButton" onclick="showSeatSelection()">Proceed to Seat Selection</button>
+            
+        </div>
+
+        <div id="bookingResult" class="hidden"></div>
+        <hr>
+
+        <h2>Select Your Seats</h2>
+        <div class="screen">Screen</div>
+        <div class="seat-container" id="seatContainer"></div>
+        <p><strong>Selected Seats:</strong> <span id="selectedSeats">None</span></p>
+
+        <button onclick="showSnackSection()">Choose Snacks</button>
+        <div id="snackSection" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h3>Select Snacks</h3>
+
+                <div class="snack-option">
+                    <img src="images/popcorn.jpg" alt="Popcorn" class="snack-img">
+                    <label><input type="checkbox" value="Popcorn" data-price="100"> Popcorn (₹100)</label>
+                </div>
+
+                <div class="snack-option">
+                    <img src="images/cold_drink.jpg" alt="Cold Drink" class="snack-img">
+                    <label><input type="checkbox" value="Cold Drink" data-price="80"> Cold Drink (₹80)</label>
+                </div>
+
+                <div class="snack-option">
+                    <img src="images/nachos.jpg" alt="Nachos" class="snack-img">
+                    <label><input type="checkbox" value="Nachos" data-price="120"> Nachos (₹120)</label>
+                </div>
+
+                <p><strong>Total Snack Price:</strong> ₹<span id="snackTotal">0</span></p>
+
+                <button onclick="confirmSnacks()">Confirm Snacks</button>
+                <button onclick="hideSnackSection()">Cancel</button>
+            </div>
+        </div>
+
+        <p><strong>Total Seat Price:</strong> ₹<span id="totalPrice">0</span></p>
+        <p><strong>Grand Total (Seats + Snacks):</strong> ₹<span id="grandTotal">0</span></p>
+
+        <button id="pay-now" onclick="initiatePayment()">Pay Now to confirm</button><br><br>
+        <button onclick="confirmBooking()">Confirm Booking</button>
+
+        <h2>Booking History</h2>
+        <button onclick="fetchBookingHistory()">View History</button>
+        <div id="bookingHistory"></div>
+    </div>
+
+    <div id="authModal" class="modal" style="display:none;">
+        <div class="modal-content">
+          <h3>Login or Sign Up</h3>
+          <input type="email" name="email" id="email" placeholder="Enter email"><br>
+          <input type="password" name = "password" id="password" placeholder="Enter password"><br>
+          <button onclick="handleLogin()">Login</button>
+          <button onclick="handleSignup()">Sign Up</button>
+        </div>
+    </div>
+
+    <div id="snackToast" class="toast" style="display: none;"></div>
+    <div id="bookingToast" class="toast" style="display: none;"></div>
+    
+    <script src="auth.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
